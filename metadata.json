@@ -1,0 +1,6 @@
+{
+  "name": "Farsi Insight",
+  "description": "سامانه تخصصی، سبک و یکپارچه تحلیل هوشمند متون فارسی — تحلیل احساسات، تشخیص هیجانات، تحلیل جنبه‌ای (ABSA) و کشف موضوعات",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "farsi-insight",
+  "productName": "Farsi Insight",
+  "description": "سامانه تحلیل هوشمند متون فارسی",
+  "author": "Farsi Insight",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "start": "tsx server.ts",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js server-dist release",
+    "lint": "tsc --noEmit",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=server-dist/server.mjs",
+    "desktop": "npm run build && npm run build:server && electron .",
+    "dist": "npm run build && npm run build:server && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.4.21",
+    "dotenv": "^17.2.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.28.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "ir.farsiinsight.app",
+    "productName": "Farsi Insight",
+    "asar": false,
+    "directories": { "output": "release" },
+    "files": ["electron/**", "dist/**", "server-dist/**", "package.json"],
+    "extraResources": [{ "from": "models_cache", "to": "models_seed" }],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
